@@ -443,7 +443,7 @@ The plugin keeps this state in sync without extra markup:
 
 - `aria-expanded` on the toggle is `true` while the menu is open and `false` while it is closed.
 - `aria-selected` on each `.menu-item` is `"true"` on selected items and `"false"` on the others, from initialization on.
-- The `.disabled` class and the `aria-disabled` attribute of the toggle and the `disabled` attribute of the trigger (the button, or the embedded input) follow each other. The hidden input is disabled with them, so a disabled combobox does not submit a value.
+- The `.disabled` class of the toggle and the `disabled` attribute of the trigger (the button, or the embedded input) follow each other. A button trigger also gets `aria-disabled="true"`. The toggle of an input trigger is a wrapper without a role and gets no `aria-disabled`: the disabled input carries the state. The hidden input is disabled with them, so a disabled combobox does not submit a value.
 
 ### Required markup
 

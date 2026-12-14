@@ -522,7 +522,34 @@ describe('Combobox', () => {
 
       // Construction calls _syncDisabledState() which mirrors to the input
       expect(inputEl.disabled).toBeTrue()
-      expect(toggleEl.getAttribute('aria-disabled')).toEqual('true')
+      // The toggle of an input trigger has no role: the input carries the state
+      expect(toggleEl.hasAttribute('aria-disabled')).toBeFalse()
+    })
+
+    it('should read aria-disabled on the toggle of an input trigger, and move the state to the input', () => {
+      fixtureEl.innerHTML = buildInputTrigger()
+      const toggleEl = fixtureEl.querySelector('[data-cx-toggle="combobox"]')
+      const inputEl = fixtureEl.querySelector('input.combobox-value')
+      toggleEl.setAttribute('aria-disabled', 'true')
+
+      // eslint-disable-next-line no-new
+      new Combobox(toggleEl)
+
+      expect(toggleEl).toHaveClass('disabled')
+      expect(inputEl.disabled).toBeTrue()
+      expect(toggleEl.hasAttribute('aria-disabled')).toBeFalse()
+    })
+
+    it('should not set aria-disabled on the toggle of an input trigger on disable()', () => {
+      fixtureEl.innerHTML = buildInputTrigger()
+      const toggleEl = fixtureEl.querySelector('[data-cx-toggle="combobox"]')
+      const inputEl = fixtureEl.querySelector('input.combobox-value')
+      const combobox = new Combobox(toggleEl)
+
+      combobox.disable()
+      expect(toggleEl).toHaveClass('disabled')
+      expect(inputEl.disabled).toBeTrue()
+      expect(toggleEl.hasAttribute('aria-disabled')).toBeFalse()
     })
 
     it('should detect existing disabled state from input disabled prop on construction', () => {
@@ -534,7 +561,7 @@ describe('Combobox', () => {
 
       // Sync goes the other direction too: input.disabled propagates to toggle
       expect(toggleEl).toHaveClass('disabled')
-      expect(toggleEl.getAttribute('aria-disabled')).toEqual('true')
+      expect(toggleEl.hasAttribute('aria-disabled')).toBeFalse()
     })
 
     it('should detect existing disabled state from the disabled attribute of a button toggle on construction', () => {

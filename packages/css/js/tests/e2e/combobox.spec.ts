@@ -347,8 +347,9 @@ test.describe('multiple selection', () => {
 
 test.describe('disabled', () => {
   test('does not open', async ({ page }) => {
-    await expect(toggle(page, 'plan')).toHaveAttribute('aria-disabled', 'true')
     await expect(input(page, 'plan')).toBeDisabled()
+    // The toggle around the input has no role, so the input alone carries the state
+    await expect(toggle(page, 'plan')).not.toHaveAttribute('aria-disabled')
 
     // The input is disabled, so the click lands on the toggle around it
     await toggle(page, 'plan').click({ force: true, position: { x: 4, y: 4 } })

@@ -267,8 +267,10 @@ class Combobox extends BaseComponent {
     this._toggle.classList.toggle('disabled', disabled)
     // Mirror to aria-disabled so screen readers reflect the state regardless
     // of which source (.disabled class, aria-disabled attr, comboInput
-    // disabled prop) the markup initially used.
-    if (disabled) {
+    // disabled prop) the markup initially used. With an input trigger the
+    // toggle is a wrapper without a role, where aria-disabled is not
+    // allowed: the native `disabled` of the input carries the state.
+    if (disabled && !this._comboInput) {
       this._toggle.setAttribute('aria-disabled', 'true')
     } else {
       this._toggle.removeAttribute('aria-disabled')

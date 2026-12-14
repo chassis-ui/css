@@ -3036,7 +3036,7 @@ var Combobox = class Combobox extends BaseComponent {
 			disabled = toggleDisabled || inputDisabled;
 		}
 		this._toggle.classList.toggle("disabled", disabled);
-		if (disabled) this._toggle.setAttribute("aria-disabled", "true");
+		if (disabled && !this._comboInput) this._toggle.setAttribute("aria-disabled", "true");
 		else this._toggle.removeAttribute("aria-disabled");
 		if (this._comboInput) this._comboInput.disabled = disabled;
 		if (toggleButton) toggleButton.disabled = disabled;
