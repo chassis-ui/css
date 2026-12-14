@@ -93,11 +93,11 @@ Add `.active` to a `.menu-item` to mark it as the current selection. Pair with `
 
 ### Disabled
 
-Add `.disabled` to a `.menu-item` to prevent interaction. For `<a>` elements, also add `aria-disabled="true"` and omit `href` so the element is not keyboard-reachable.
+Add `.disabled` to a `.menu-item` to prevent interaction. For `<a>` elements, also omit `href` so the element is not keyboard-reachable, and add `role="link"` and `aria-disabled="true"`: an `<a>` without `href` has no role of its own, and the role lets assistive technologies announce it as a disabled link.
 
 <Example code={`<div class="menu show position-static">
   <a class="menu-item" href="#">Copy</a>
-  <a class="menu-item disabled" aria-disabled="true">Paste</a>
+  <a class="menu-item disabled" role="link" aria-disabled="true">Paste</a>
   <a class="menu-item" href="#">Delete</a>
 </div>`} />
 

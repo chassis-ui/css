@@ -165,7 +165,7 @@ A disabled link keeps its disabled state when its item moves to the overflow men
         <a class="nav-link" href="#">Another link</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        <a class="nav-link disabled" role="link" aria-disabled="true">Disabled</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="#">More content</a>
@@ -306,7 +306,7 @@ At and above that width, items collapse one by one again. Items with `.nav-overf
 
 The toggle the plugin builds is a `<button>` with `aria-expanded`, and the [Menu plugin]([[docsref:/components/menu#javascript-api]]) opens the overflow menu and handles its keyboard interaction. An icon-only toggle (`moreText: false`) gets `aria-label="More"`, so it keeps an accessible name.
 
-An item that overflows is hidden with `display: none`, and a copy of its link, with its attributes, is added to the menu. Each link is therefore exposed to assistive technologies once, and `aria-current` and `aria-disabled` travel with it.
+An item that overflows is hidden with `display: none`, and a copy of its link, with its attributes, is added to the menu. Each link is therefore exposed to assistive technologies once, and `aria-current`, and the `role="link"` and `aria-disabled` of a disabled link, travel with it.
 
 ## JavaScript API
 

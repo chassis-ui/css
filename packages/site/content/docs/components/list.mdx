@@ -40,14 +40,14 @@ Apply the `.active` class to a `.list-item` to mark the current selection. Add `
 
 ### Disabled state
 
-Apply the `.disabled` class to a `.list-item` to style it as disabled. Add `aria-disabled="true"` to convey the state to assistive technologies.
+Apply the `.disabled` class to a `.list-item` to style it as disabled. On an item that is not a link or a button, the class changes the appearance only: ARIA has no disabled state for a plain list item, so state in its text what is unavailable when the appearance is not enough. A link or button item conveys its state as described in [Links vs buttons](#links-vs-buttons).
 
 <Callout type="warning">
   The `.disabled` class changes the appearance and sets `pointer-events: none`. A link stays reachable and operable with the keyboard: omit its `href`, or prevent its activation with JavaScript.
 </Callout>
 
 <Example code={`<ul class="list">
-    <li class="list-item disabled" aria-disabled="true">A disabled item</li>
+    <li class="list-item disabled">A disabled item</li>
     <li class="list-item">A second item</li>
     <li class="list-item">A third item</li>
     <li class="list-item">A fourth item</li>
@@ -67,7 +67,7 @@ The interactive states are opt-in, so items that are not links or buttons give n
     <a href="#" class="list-item list-action">A second link item</a>
     <a href="#" class="list-item list-action">A third link item</a>
     <a href="#" class="list-item list-action">A fourth link item</a>
-    <a class="list-item list-action disabled" aria-disabled="true">A disabled link item</a>
+    <a class="list-item list-action disabled" role="link" aria-disabled="true">A disabled link item</a>
   </div>`} />
 
 ### Links vs buttons
@@ -78,7 +78,7 @@ Anchors and buttons both work as actionable list items, and differ in meaning:
 - Use `<button>` elements when the action triggers an in-page behavior or state change
 
 <Callout type="info">
-  A `<button>` takes the native `disabled` attribute, which styles the item and prevents interaction. An `<a>` has no such attribute: the `.disabled` class styles it, and omitting `href` keeps it out of the tab order.
+  A `<button>` takes the native `disabled` attribute, which styles the item and prevents interaction. An `<a>` has no such attribute: the `.disabled` class styles it, omitting `href` keeps it out of the tab order, and `role="link"` with `aria-disabled="true"` tells assistive technologies that it is a disabled link, since an `<a>` without `href` has no role of its own.
 </Callout>
 
 <Example code={`<div class="list">
